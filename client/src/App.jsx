@@ -1,0 +1,23 @@
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import SignUp from './pages/SignUp.jsx';
+import SignIn from './pages/SignIn.jsx';
+import Customize from './pages/Customize.jsx';
+import Customize2 from './pages/Customize2.jsx';
+import { useContext } from 'react';
+import { UserDataContext } from './context/userContex.jsx';
+import Home from './pages/home.jsx';
+function App() {
+  const {userData,setUserData}=useContext(UserDataContext);
+  return (
+      <Routes>
+        <Route path='/' element={(userData?.assistantImage && userData?.assistantName)?<Home/>:<Navigate to={"/customize"}/>}/>
+        <Route path="/signup" element={!userData?<SignUp />:<Navigate to={"/customize"}/>} />
+        <Route path="/signin" element={<SignIn />} />
+        <Route path="/customize" element={userData?<Customize />:<Navigate to={"/signup"}/>} />
+        <Route path="/customize2" element={userData?<Customize2 />:<Navigate to={"/signup"}/>} />
+      </Routes>
+  );
+}
+
+export default App;
